@@ -98,6 +98,8 @@ The compliance checks are not legal advice. Anything that needs legal judgment i
 2. Bump the version in `plugins/project-audit/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and `CHANGELOG.md`.
 3. Open a pull request.
 
+To release, publish a GitHub release tagged `vX.Y.Z` matching the plugin version. The Release workflow builds `project-audit.zip`, attaches it and copies the notes from `CHANGELOG.md`.
+
 ## License
 
 [MIT](LICENSE) © Jahe Ukehaxhaj

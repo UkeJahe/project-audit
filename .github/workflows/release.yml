@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  attach-zip:
+    name: Build and attach project-audit.zip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check tag matches plugin version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(jq -r .version plugins/project-audit/.claude-plugin/plugin.json)
+          test "$TAG" = "v$version" || { echo "Tag $TAG does not match plugin version $version"; exit 1; }
+
+      - name: Build zip
+        run: |
+          zip -X -r project-audit.zip project-audit
+          unzip -l project-audit.zip
+          test "$(unzip -Z1 project-audit.zip | sort | tr '\n' ' ')" = "project-audit/ project-audit/SKILL.md "
+
+      - name: Extract release notes from CHANGELOG.md
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${TAG#v}"
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[|^\[[^]]+\]:/ {f=0} f' CHANGELOG.md | sed '/./,$!d' > notes.md
+          test -s notes.md || { echo "No CHANGELOG.md entry for $version"; exit 1; }
+          cat notes.md
+
+      - name: Upload zip and notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "$TAG" project-audit.zip --clobber --repo "$GITHUB_REPOSITORY"
+          gh release edit "$TAG" --notes-file notes.md --repo "$GITHUB_REPOSITORY"

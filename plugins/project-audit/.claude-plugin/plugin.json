@@ -1,0 +1,13 @@
+{
+  "name": "project-audit",
+  "version": "1.0.0",
+  "description": "Claude skill that audits a whole codebase and fixes band-aid fixes, security holes, privacy gaps, bugs and performance issues at the root cause, without hiding errors.",
+  "author": {
+    "name": "Jahe Ukehaxhaj",
+    "url": "https://github.com/UkeJahe"
+  },
+  "homepage": "https://github.com/UkeJahe/project-audit",
+  "repository": "https://github.com/UkeJahe/project-audit",
+  "license": "MIT",
+  "keywords": ["code-audit", "security", "privacy", "compliance", "code-quality", "refactoring", "skill"]
+}

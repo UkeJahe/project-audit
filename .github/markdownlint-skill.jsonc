@@ -1,0 +1,10 @@
+{
+  // SKILL.md is the author's verbatim text and is not reformatted.
+  // It has no blank lines after headings or around lists, so only those two rules are off.
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD022": false,
+    "MD032": false
+  }
+}
